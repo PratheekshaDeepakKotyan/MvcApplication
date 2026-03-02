@@ -1,0 +1,228 @@
+﻿@{
+    Layout=null;
+}
+
+@model BranchModel;
+
+@{
+    var culture = HttpContextAccessor.HttpContext.Request.Cookies["culture"];
+    if (string.IsNullOrEmpty(culture))
+        culture = Thread.CurrentThread.CurrentUICulture.Name;
+    _localization.GetResources(culture.ToString());
+}
+
+<!--#Alert  Modal -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+    </symbol>
+    <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" />
+    </symbol>
+    <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+    </symbol>
+</svg>
+
+<div ng-show="ShowSaveSuccess" class="row alert alert-success d-flex align-items-center in alert-transition" role="alert">
+
+    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Success:"><use xlink:href="#check-circle-fill" /></svg>
+    <div>
+        <lable>{{SuccessMessage}}</lable>
+    </div>
+</div>
+<div ng-show="ShowDeleteSuccess" class=" row alert alert-danger d-flex align-items-center alert-transition" role="alert">
+    @* <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>*@
+    <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill" /></svg>
+    <div>
+        <lable>{{SuccessMessage}}</lable>
+    </div>
+</div>
+<!--Alert  Modal# -->
+
+<!-----------------------# Modal------------------------->
+<div class="modal" id="CreateUpdateBranch">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">@_localization.Getkey("Branch")</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <!--- Modal body -->
+            <div class="modal-body">
+                <div class="row">
+
+                    <form name="form1" ng-submit="SaveBranch()">
+                        <div class="text-danger"></div>
+                        <div class="form-group">
+                            <span ng-model="CreateUpdate.id"></span>
+                            <label class="control-label labelHeader labelHeader">@Html.DisplayNameFor(model => model.Name)</label>
+                            @Html.TextBoxFor(model=>model.Name, new{ @id="NameText", @required  = "required", @class="form-control", ng_model="CreateUpdate.name"})
+                            <span class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                           
+                            <label class="control-label labelHeader labelHeader">@Html.DisplayNameFor(model => model.Code)</label>
+                            @Html.TextBoxFor(model=>model.Code, new{ @required  = "required", @class="form-control", ng_model="CreateUpdate.code"})
+                            <span class="text-danger"></span>
+                        </div>
+
+
+
+                        <div class="form-group" style="padding-top:10px;">
+                            <input type="submit" id="CreateBranchButton" value="@_localization.Getkey("Create")" ng-show="CreateUpdate.id==0?true:false" class="btn btn-primary" />
+                            <input type="submit" id="UpdateBranchButton" value="@_localization.Getkey("Update")" ng-show="CreateUpdate.id!=0?true:false" class="btn btn-primary" />
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<!-----------------------# Modal------------------------->
+
+<!-----------------------#Delete Modal------------------------->
+<div class="modal " id="BranchDelete" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <span ng-model="deleteBranchId"></span>
+        <label>@_localization.Getkey("DeleteBranch")</label>
+                <p>@_localization.Getkey("AreyousureyouwanttodeleteyourBranch?")</p>
+             
+            </div>
+            <div class="modal-footer">
+              
+                <button type="button" id="CancelDelete" ng-click="CancelDeletePopUp()" class="btn btn-secondary cancelbtn" data-bs-dismiss="modal">@_localization.Getkey("Cancel")</button>
+                <button type="button" id="DeleteBranchButton" ng-click="DeleteBranch()" class=" btn btn-danger deletebtn">@_localization.Getkey("Delete")</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--------------------------Delete Modal----------------------->
+
+<!--# ----------------------Search ---------------------------->
+
+<div class="row" style="border:1px solid black; padding-top:15px;padding-bottom:15px;" >
+
+
+        <div id="myDropdown" class="col-lg-3 col-md-3 col-sm-4 col-6 dropdown dropdown-content" style="">
+            @*<input type="text" style="padding-bottom: 13px;" class="  col-lg-12 col-md-12 col-sm-12 col-12 dropdown-toggle" data-toggle="dropdown" ng-model="Search.Name" ng-init="Search.Name=''" placeholder="@_localization.Getkey("SearchName")" id="myInput">*@
+            <input type="text" style="padding: 8px;" class=" col-lg-12 col-md-12 col-sm-12 col-12 dropdown-toggle" data-toggle="dropdown" ng-model="Search.Name" ng-init="Search.Name=''" placeholder="@_localization.Getkey("SearchName")" id="myInput">
+            <ul style="padding-left:5px;" class="col-lg-12 col-md-12 col-sm-12 col-12 dropdown-menu" id="EmpName" @*ng-model="Search.Name"*@>
+                <li ng-click="OnNameChange(x.name)" ng-repeat="x in names|filter:Search.Name">{{x.name}}</li>
+            </ul>
+        </div>
+
+        <div id="myDropdown" class=" col-lg-3 col-md-3 col-sm-4 col-6 dropdown dropdown-content" style="">
+            @*<input type="text" style="padding-bottom: 13px;" class="  col-lg-12 col-md-12 col-sm-12 col-12 dropdown-toggle" data-toggle="dropdown" ng-model="Search.Code" ng-init="Search.Code=''" placeholder="@_localization.Getkey("SearchCode")" id="myInput">*@
+            <input type="text" style="padding: 8px;" class="  col-lg-12 col-md-12 col-sm-12 col-12 dropdown-toggle" data-toggle="dropdown" ng-model="Search.Code" ng-init="Search.Code=''" placeholder="@_localization.Getkey("SearchCode")" id="myInput">
+            <ul style="padding-left:5px;" class=" col-lg-12 col-md-12 col-sm-12 col-12 dropdown-menu" id="Code" @*ng-model="Search.Name"*@>
+                <li ng-click="OnCodeChange(x.name)" ng-repeat="x in codes|filter:Search.Code">{{x.name}}</li>
+            </ul>
+        </div>
+        <div class=" col-lg-3 col-md-3 col-sm-0 col-xs-6"></div>
+        <div class=" col-lg-2 col-lg-offset-1  col-md-2 col-md-offset-1  col-sm-3  col-sm-offset-1 col-3 col-offset-3 " style="">
+         @*   <input type="button" ng-click="LoadProjectItems()" value="@_localization.Getkey("Search")" class="btn btn-primary" />
+            <input type="button" ng-click="ClearProjectItem()" value="@_localization.Getkey("clear")" class="btn btn-primary" />*@           
+            <input type="button" ng-click="LoadBranches()" value="@_localization.Getkey("Search")" class="btn btn-primary" />
+            <input type="button" ng-click="ClearBranches()" value="@_localization.Getkey("clear")" " class="btn btn-primary" />
+        </div>
+    </div>
+  
+
+
+
+<!--------------------------- Search -------------------------->
+
+
+<!-- ------------------------#Button------------------------- -->
+<div style="padding-top:5px;">
+
+    <button type="button" ng-click="CreateBranch($event)" value="Create" class="btn btn-primary" data-toggle="tooltip" title="@_localization.Getkey("AddNewBranch")"><i class="fa fa-plus"></i></button>
+    <button ng-show="false" ng-click="DownloadExcel()" class="btn btn-success">@_localization.Getkey("ExcelExport")</button>
+  @*<button type="button" ng-click="CreateBranch($event)" value="Create" class="btn btn-primary" data-toggle="tooltip" title="@_localization.Getkey("AddNewProjectItem")"><i class="fa fa-plus"></i></button>
+    <button ng-click="DownloadExcel()" class="btn btn-success">@_localization.Getkey("ExcelExport")</button>
+*@
+
+
+</div>
+  
+<!-- ------------------------Button------------------------- -->
+
+@*<div class="row table-responsive" id="loader" style="display:none"></div> @* //loading*@
+
+<!------------------------------- #List------------------------>
+<div class="row" style="border:1px solid black;margin-top: 5px;background-color:#D4D4D4" >
+    <div class=" col-lg-4 col-md-4 col-sm-4 col-4 dropdown" style="padding:10px; border-right:1px solid black;">
+        @Html.DisplayNameFor(model => model.Name)
+        <span class="dropdown-toggle" ng-model="NameFilter" ng-init="NameFilter='name'" type="button" data-toggle="dropdown"></span>
+        <ul class="dropdown-menu">
+       
+            <li ng-click="OnOrderChange('name')">@_localization.Getkey("str_Ascending")</li>
+            <li ng-click="OnOrderChange('-name')">@_localization.Getkey("str_Descending")</li>
+
+        </ul>
+    </div>
+  
+    <div class="col-lg-4 col-md-4 col-sm-4 col-4" style="padding:10px; border-right:1px solid black;">
+        @Html.DisplayNameFor(model => model.Code)
+    </div>
+  
+
+
+    <div class=" col-lg-4 col-md-4 col-sm-4 col-4" style="padding:10px;border-right:0px solid black;"></div>
+</div>
+<div style="border:1px solid black;  " class="row" ng-repeat="x in Branches | orderBy: NameFilter" id="rowProjectItem">
+    <div style="border-right:1px solid black;padding:5px;" class="col-lg-4 col-md-4 col-sm-4 col-4 ">{{x.name}} </div>
+    <div style="border-right:1px solid black;padding:5px;" class="col-lg-4 col-md-4 col-sm-4 col-4">{{x.code}}</div>
+
+    <div style="border-right:0px solid black;padding:5px;" class=" col-lg-4 col-md-4 col-sm-4 col-4 ">
+      <button type="button" ng-click="EditBranch(x)" title="@_localization.Getkey("EditBranch")" class ="btn btn-secondary " data-toggle="tooltip"><i class="fas fa-edit" style="color:rgba(q0,2,16);cursor:pointer"></i> </button>
+        <button type="button" ng-click="ShowDeletePopUp(x)" title="@_localization.Getkey("DeleteBranch")" class="btn btn-danger " data-toggle="tooltip"><i class="fa fa-trash " aria-hidden="true" style="color:red;cursor:pointer"></i><i class="fa fa-trash-o"></i></button>
+
+    </div>
+</div>
+<div class="row" >
+    <div align="center">
+        <span class="form-group pull-left page-size form-inline" style="padding-top: 15px !important;">
+
+            <select id="ddlPageSize" class="form-control control-color"
+                    ng-model="Search.pageSize"
+                    ng-change="changePageSize()">
+
+                <option value="5">5</option>
+
+                <option value="10">10</option>
+
+                <option value="25">25</option>
+
+                <option value="50">50</option>
+
+            </select>
+
+        </span>
+
+        <div class="pull-right">
+
+            <pagination total-items="totalcount" ng-change="pagechanged()" items-per-page="Search.pageSize" direction-links="true" ng-model="Search.pageIndex" max-size="maxsize" class="pagination" boundary-links="true" rotate="false" num-pages="numPages"></pagination>
+
+            <a class="btn btn-primary">Page: {{Search.pageIndex}} / {{numPages}}</a>
+
+        </div>
+    </div>
+</div>
+<!------------------------------- List------------------------->
+
+

@@ -1,0 +1,98 @@
+﻿.labelHeader {
+    font-size: 11px;
+    font-weight: bold;
+    font-style: Italic;
+    text-transform: capitalize;
+}
+.rowButton{
+    height:30px;
+    width:40px;
+}
+.dropdown-search-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 160px;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    font-size: 14px;
+    text-align: left;
+    list-style: none;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0,0,0,.15);
+    border-radius: 4px;
+    -webkit-box-shadow: 0 6px 12px rgba(0,0,0,.175);
+    box-shadow: 0 6px 12px rgba(0,0,0,.175);
+}
+.upload {
+    font-weight: bold;
+    color: #28a745;
+    margin-left: 15px;
+    line-height: 36px;
+}
+
+button:hover {
+    opacity: 1;
+}
+
+/* Float cancel and delete buttons and add an equal width */
+.cancelbtn, .deletebtn {
+    float: left;
+    /*width: 50%;*/
+}
+
+/* Add a color to the cancel button */
+.cancelbtn {
+    background-color: #ccc;
+    color: black;
+}
+
+/* Add a color to the delete button */
+.deletebtn {
+    background-color: #f44336;
+}
+.cancelbtn {
+    background-color: #ccc;
+    color: black;
+}
+
+/* Add a color to the delete button */
+.deletebtn {
+    background-color: #f44336;
+}
+.alert-transition {
+    position: relative;
+    animation: myfirst 5s 1;
+    animation-direction: reverse;
+}
+@keyframes myfirst {
+    0% {
+       
+        opacity:25%
+    }
+
+    25% {
+      
+        opacity:50%;
+    }
+    50% {
+        opacity: 100%;
+    }
+    75% {
+        opacity: 75%;
+    }
+    100% {
+        opacity: 25%
+    }
+}
+
+    @media screen and (max-width: 300px) {
+        .cancelbtn, .deletebtn {
+        width: 100%;
+    }
+}

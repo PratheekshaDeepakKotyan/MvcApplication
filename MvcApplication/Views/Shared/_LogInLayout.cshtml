@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TimeSheet</title>
+ @*   <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TimeSheet.styles.css" asp-append-version="true" />*@
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MvcWebApplication.styles.css" asp-append-version="true" />
+
+    @*<script src="~/lib/scripts/angular.js"></script>*@
+    <script src="~/lib/Scripts/angular.min.js"></script>
+    <script src="~/lib/Scripts/angular-route.min.js"></script>
+    <script src="~/lib/scripts/ControllerAngular.js"></script>
+    <script src="~/lib/scripts/MainAngular.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @*<script src="~/lib/jquery/dist/jquery.min.js"></script>*@
+
+
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/css/loaderstylesheet.css" rel="stylesheet" />
+
+    <link href="~/css/navigationstylesheet.css" rel="stylesheet" />
+    <link href="~/css/element.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"> @*//for fa-fa icons*@
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap3.4.1.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstap5.3.3.min.css" rel="stylesheet" />
+    <script src="~/lib/bootstrap/dist/js/bootstrap3.4.1.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap5.3.3.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap-tpls-0.12.0.js"></script>
+</head>
+<body>
+    <header>
+       
+    </header>
+    <div class="container row" >
+        <main role="main" class="pb-3">
+     
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted" style="margin-top: 15%;">
+        <div class="container">
+            &copy; 2026 - MvcWebApplication - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @*//Added By Pratheeksha for angular*@
+    <script src="~/lib/Scripts/angular.min.js"></script>
+    <script src="~/lib/Scripts/angular-route.min.js"></script>
+   @* //Added By Pratheeksha for angular*@
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

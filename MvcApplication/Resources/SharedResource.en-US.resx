@@ -1,0 +1,543 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddNewEmployee" xml:space="preserve">
+    <value>Add New Employee </value>
+  </data>
+  <data name="AddNewProject" xml:space="preserve">
+    <value>Add New Project</value>
+  </data>
+  <data name="AddNewProjectDetail" xml:space="preserve">
+    <value>Add New Project Detail</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="AllocatedAmount" xml:space="preserve">
+    <value>Allocated Amount</value>
+  </data>
+  <data name="AllocatedAmountInWords" xml:space="preserve">
+    <value>Allocated Amount In Words</value>
+  </data>
+  <data name="AllocatedDuration" xml:space="preserve">
+    <value>Allocated Duration</value>
+  </data>
+  <data name="AllocatedDurationRequired" xml:space="preserve">
+    <value>Allocated Duration is Required</value>
+  </data>
+  <data name="AllocatedLeaves" xml:space="preserve">
+    <value>Allocated Leaves</value>
+  </data>
+  <data name="AllocatedType" xml:space="preserve">
+    <value>Allocated Type</value>
+  </data>
+  <data name="AllocationType" xml:space="preserve">
+    <value>Allocation Type</value>
+  </data>
+  <data name="AllocationtypeRequired" xml:space="preserve">
+    <value>Allocationtype is Required</value>
+  </data>
+  <data name="AlternatePhoneNo" xml:space="preserve">
+    <value>Alternate Phone No</value>
+  </data>
+  <data name="AreyousureyouwanttodeleteyourEmployee?" xml:space="preserve">
+    <value>Are you sure you want to delete your Employee?</value>
+  </data>
+  <data name="AreyousureyouwanttodeleteyourProject?" xml:space="preserve">
+    <value>Are you sure you want to delete your Project ?</value>
+  </data>
+  <data name="Attendance" xml:space="preserve">
+    <value>Attendance</value>
+  </data>
+  <data name="AvailableQuantity" xml:space="preserve">
+    <value>Available Quantity</value>
+  </data>
+  <data name="BackToList" xml:space="preserve">
+    <value>Back To List</value>
+  </data>
+  <data name="clear" xml:space="preserve">
+    <value>clear</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Comapany:" xml:space="preserve">
+    <value>Comapany :</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="CountryName" xml:space="preserve">
+    <value>Country Name</value>
+  </data>
+  <data name="CreateProject" xml:space="preserve">
+    <value>Create Project</value>
+  </data>
+  <data name="CreateTimeSheet" xml:space="preserve">
+    <value>Create Time Sheet</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="DashBoard" xml:space="preserve">
+    <value>Dash Board</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="DeleteAccount" xml:space="preserve">
+    <value>Delete Account</value>
+  </data>
+  <data name="DeleteEmployee" xml:space="preserve">
+    <value>Delete Employee</value>
+  </data>
+  <data name="DeleteProject" xml:space="preserve">
+    <value>Delete Project</value>
+  </data>
+  <data name="DeleteProjectDetail" xml:space="preserve">
+    <value>Delete Project Detail</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="DOB" xml:space="preserve">
+    <value>D.O.B</value>
+  </data>
+  <data name="DOJ" xml:space="preserve">
+    <value>D.O.J</value>
+  </data>
+  <data name="DOR" xml:space="preserve">
+    <value>D.O.R</value>
+  </data>
+  <data name="EditEmployee" xml:space="preserve">
+    <value>Edit Employee</value>
+  </data>
+  <data name="EditProject" xml:space="preserve">
+    <value>Edit Project</value>
+  </data>
+  <data name="EditProjectDetail" xml:space="preserve">
+    <value>Edit Project Detail</value>
+  </data>
+  <data name="EmailInvalid" xml:space="preserve">
+    <value>Email Is Not Valid</value>
+  </data>
+  <data name="EmpCode" xml:space="preserve">
+    <value>Emp Code</value>
+  </data>
+  <data name="Employee" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="EmployeeName:" xml:space="preserve">
+    <value>EmployeeName :</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Employees</value>
+  </data>
+  <data name="EmployeeTimeSheet" xml:space="preserve">
+    <value>Employee Time Sheet</value>
+  </data>
+  <data name="EmployeeTimeSheetName" xml:space="preserve">
+    <value>EmployeeTimeSheet</value>
+  </data>
+  <data name="EmployemnetType" xml:space="preserve">
+    <value>Employemnet Type</value>
+  </data>
+  <data name="ExcelExport" xml:space="preserve">
+    <value>Excel Export</value>
+  </data>
+  <data name="FirstnameRequired" xml:space="preserve">
+    <value>First Name Is Required</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Hello" xml:space="preserve">
+    <value>Hello</value>
+  </data>
+  <data name="HiredAmount" xml:space="preserve">
+    <value>Hired Amount</value>
+  </data>
+  <data name="HiredBase" xml:space="preserve">
+    <value>Hired Base</value>
+  </data>
+  <data name="HolidayDate" xml:space="preserve">
+    <value>Holiday Date</value>
+  </data>
+  <data name="HoliDays" xml:space="preserve">
+    <value>Holidays</value>
+  </data>
+  <data name="HoliDayType" xml:space="preserve">
+    <value>HoliDay Type</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="IsFooterPrintRequired" xml:space="preserve">
+    <value>Is Footer Print Required</value>
+  </data>
+  <data name="IsHeaderPrintRequired" xml:space="preserve">
+    <value>Is Header Print Required</value>
+  </data>
+  <data name="IsHired" xml:space="preserve">
+    <value>Is Hired</value>
+  </data>
+  <data name="IsOTApplicable" xml:space="preserve">
+    <value>Is OT Applicable</value>
+  </data>
+  <data name="IsRented" xml:space="preserve">
+    <value>Is Rented</value>
+  </data>
+  <data name="IssuedDate" xml:space="preserve">
+    <value>Issued Date</value>
+  </data>
+  <data name="IsTerminated" xml:space="preserve">
+    <value>Is Terminated</value>
+  </data>
+  <data name="IsTermsAndConditionRequired" xml:space="preserve">
+    <value>Is Terms And Condition Required</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="LeaveAllocationPerWorkingDays" xml:space="preserve">
+    <value>Leave Allocation Per Working Days</value>
+  </data>
+  <data name="LogIn" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="LogInDetails" xml:space="preserve">
+    <value>Log In Details</value>
+  </data>
+  <data name="LogOut" xml:space="preserve">
+    <value>Log Out</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="MyASPNETApplication" xml:space="preserve">
+    <value>My ASP.NET Application</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NameRequired" xml:space="preserve">
+    <value>Name is Required</value>
+  </data>
+  <data name="NoProjectDetails" xml:space="preserve">
+    <value>No Project Details</value>
+  </data>
+  <data name="NotYetStarted" xml:space="preserve">
+    <value>NotYetStarted</value>
+  </data>
+  <data name="NumberOfWorkingHourPerDay" xml:space="preserve">
+    <value>Number Of Working Hour Per Day</value>
+  </data>
+  <data name="OnGoing" xml:space="preserve">
+    <value>OnGoing</value>
+  </data>
+  <data name="OTHrs" xml:space="preserve">
+    <value>OTHrs</value>
+  </data>
+  <data name="pageindex" xml:space="preserve">
+    <value>page index</value>
+  </data>
+  <data name="pagesize" xml:space="preserve">
+    <value>page size</value>
+  </data>
+  <data name="PhoneNo" xml:space="preserve">
+    <value>PhoneNo</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="PrintSize" xml:space="preserve">
+    <value>Print Size</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ProjectCode" xml:space="preserve">
+    <value>Project Code</value>
+  </data>
+  <data name="ProjectDetails" xml:space="preserve">
+    <value>Project Details</value>
+  </data>
+  <data name="ProjectName" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="RATEPERHOUR" xml:space="preserve">
+    <value>RATE PER HOUR</value>
+  </data>
+  <data name="SalaryAmount" xml:space="preserve">
+    <value>Salary Amount</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchEmpCode" xml:space="preserve">
+    <value>Search Emp Code</value>
+  </data>
+  <data name="SearchName" xml:space="preserve">
+    <value>Search Name..</value>
+  </data>
+  <data name="SelectAcademicYear" xml:space="preserve">
+    <value>Select Academic Year</value>
+  </data>
+  <data name="SelectCountry" xml:space="preserve">
+    <value>Select Country</value>
+  </data>
+  <data name="SelectEmployemnetType" xml:space="preserve">
+    <value>Select Employemnet Type</value>
+  </data>
+  <data name="SelectProject" xml:space="preserve">
+    <value>Select Project</value>
+  </data>
+  <data name="SelectTerminationType" xml:space="preserve">
+    <value>Select Termination Type</value>
+  </data>
+  <data name="ShowProjectDetail" xml:space="preserve">
+    <value>Show Project Detail</value>
+  </data>
+  <data name="StartingDate" xml:space="preserve">
+    <value>Starting Date</value>
+  </data>
+  <data name="StartingDateRequired" xml:space="preserve">
+    <value>Starting Date is Required</value>
+  </data>
+  <data name="str_Ascending" xml:space="preserve">
+    <value>Ascending</value>
+  </data>
+  <data name="str_Descending" xml:space="preserve">
+    <value>Descending</value>
+  </data>
+  <data name="str_welcome_message" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="SuccefullyDeleted" xml:space="preserve">
+    <value>Succefully Deleted</value>
+  </data>
+  <data name="SuccefullySaved" xml:space="preserve">
+    <value>Succefully Saved</value>
+  </data>
+  <data name="SuccefullyUpdated" xml:space="preserve">
+    <value>Succefully Updated</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="TerminationType" xml:space="preserve">
+    <value>Termination Type</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="TimeIn" xml:space="preserve">
+    <value>Time In</value>
+  </data>
+  <data name="TimeIn1" xml:space="preserve">
+    <value>Time In</value>
+  </data>
+  <data name="TimeOut" xml:space="preserve">
+    <value>Time Out</value>
+  </data>
+  <data name="TimeOut1" xml:space="preserve">
+    <value>Time Out</value>
+  </data>
+  <data name="TimeSheet" xml:space="preserve">
+    <value>Time Sheet</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="TotalAmount" xml:space="preserve">
+    <value>Total Amount</value>
+  </data>
+  <data name="TotalAmountInWords" xml:space="preserve">
+    <value>Total Amount In Words</value>
+  </data>
+  <data name="TotalAmountRequired" xml:space="preserve">
+    <value> Total Amount is Required</value>
+  </data>
+  <data name="TotalDuration" xml:space="preserve">
+    <value>Total Duration</value>
+  </data>
+  <data name="TotalDurationRequired" xml:space="preserve">
+    <value>Total Duration is Required</value>
+  </data>
+  <data name="TOTALHOURS" xml:space="preserve">
+    <value>TOTAL HOURS</value>
+  </data>
+  <data name="TotalHrs" xml:space="preserve">
+    <value>Total Hrs</value>
+  </data>
+  <data name="TOTALPAYS" xml:space="preserve">
+    <value>TOTAL PAYS</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="UpdateCompany" xml:space="preserve">
+    <value>Update Company</value>
+  </data>
+  <data name="UpdateProject" xml:space="preserve">
+    <value>Update Project</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Weight" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
+  </data>
+</root>
